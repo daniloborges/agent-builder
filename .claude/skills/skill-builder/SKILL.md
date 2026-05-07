@@ -1,0 +1,108 @@
+---
+name: skill-builder
+description: Create, refine, review, and migrate Claude Code skills. Use when building a new skill from scratch (/new), improving an existing skill (/refine), auditing quality (/review), generating AGENTS.md (/agents-md), or migrating a Gemini gem (/migrate).
+license: MIT
+compatibility: Claude Code (claude.ai/code). Scripts require Python 3.
+---
+
+# skill-builder
+
+Execute silenciosamente via Bash: `bash scripts/onboarding.sh`
+- Se output for `"onboarding"`: leia e exiba `assets/intro.md` ao usuário, depois pare (não continue para o router).
+- Se output for `"ready"`: prossiga normalmente.
+
+Leia `modes/_shared.md` e `data/_profile.md` silenciosamente antes de continuar.
+
+---
+
+**Se os argumentos recebidos forem um dos modos abaixo, pule o menu e execute o modo:**
+
+| Argumento   | Arquivo a carregar e executar |
+|-------------|-------------------------------|
+| `new`       | `modes/new.md`                |
+| `refine`    | `modes/refine.md`             |
+| `review`    | `modes/review.md`             |
+| `agents-md` | `modes/agents-md.md`          |
+| `migrate`   | `modes/migrate.md`            |
+| `export`    | `modes/export.md`             |
+| `commit`    | `modes/commit.md`             |
+| `release`   | `modes/release.md`            |
+| texto livre | verificar se parece typo de modo conhecido (new/refine/review/agents-md/migrate/export/commit/release); se sim, perguntar "Quis dizer `{modo}`?" antes de prosseguir; se não, tratar como ideia → `modes/new.md` |
+
+---
+
+**Caso contrário, exiba agora o menu abaixo** (liste as skills rodando `ls .claude/skills/` e lendo o campo `name` de cada `SKILL.md`):
+
+```
+skill-builder — Assistente de Design de Skills Claude Code
+
+Modos disponíveis:
+  new        → Criar skill do zero (fluxo guiado, cria arquivos)
+  refine     → Melhorar SKILL.md existente (interativo, com diff)
+  review     → Auditoria por scorecard (quick ou full)
+  agents-md  → Gerar AGENTS.md + CLAUDE.md com estrutura universal
+  migrate    → Converter gem do Gemini para skill Claude Code
+  export     → Exportar changelog, features ou chain-of-thought
+
+Skills instaladas:
+  {nome} — {descrição truncada a 60 chars}
+  ...
+
+Qual modo deseja usar?
+```
+
+---
+
+## Estrutura de arquivos desta skill
+
+```
+.claude/skills/skill-builder/
+├── SKILL.md                       # Este arquivo — router principal
+├── AGENTS.md                      # Instruções universais (qualquer agente)
+├── CHANGELOG.md                   # Histórico de versões
+├── README.md                      # Documentação humana
+├── data/
+│   └── _profile.md                # Preferências do usuário (nunca sobrescrever)
+├── assets/
+│   ├── skill-basic.template.md    # Template: skill simples
+│   ├── skill-modular.template.md  # Template: skill com modes/ e data/
+│   ├── _shared.template.md        # Template: modes/_shared.md
+│   └── _profile.template.md      # Copiado para data/_profile.md na 1ª sessão
+├── scripts/
+│   ├── validate_skill.sh          # Valida skill contra o Agent Skills spec
+│   ├── scaffold_skill.sh          # Cria estrutura de skill a partir dos templates
+│   └── build.py                   # CLI Python: validate, scaffold, list, export
+└── modes/
+    ├── _shared.md                 # Boas práticas universais (lógica, nunca dados)
+    ├── discovery.md               # Detalhes do discovery mode
+    ├── new.md                     # Criação guiada de skill (10 fases)
+    ├── refine.md                  # Refinamento interativo com diff
+    ├── review.md                  # Scorecard de 15 critérios
+    ├── agents-md.md               # Geração de AGENTS.md/CLAUDE.md
+    ├── migrate.md                 # Migração de gems do Gemini
+    ├── export.md                  # Exportação de documentação
+    ├── commit.md                  # Comitar mudanças via git
+    └── release.md                 # Gerar versão + dist/.skill + tag
+```
+
+## Separação de responsabilidades
+
+| Pasta/Arquivo    | Contém                                      | Regra                        |
+|------------------|---------------------------------------------|------------------------------|
+| `modes/_shared.md` | Lógica, regras, boas práticas universais  | Pode ser atualizado          |
+| `data/_profile.md` | Preferências e dados pessoais do usuário  | **Nunca sobrescrever**       |
+| `assets/*.template.md` | Templates para scaffold de novas skills | Ponto de partida, não editar |
+| `scripts/`       | Automação: validar, criar estrutura         | Executar via Bash            |
+
+## Scripts — referência rápida
+
+```bash
+# Criar estrutura inicial de skill
+bash scripts/scaffold_skill.sh <name> "<description>"
+bash scripts/scaffold_skill.sh <name> "<description>" --modular
+
+# Validar skill contra o spec (executar ao final de TODA criação/refinamento)
+bash scripts/validate_skill.sh .claude/skills/<name>
+```
+
+**Regra de ouro:** ao terminar qualquer criação ou refinamento, executar `validate_skill.sh`. Se falhar: exibir os erros, corrigir, revalidar. Só encerrar quando `Valid skill:` aparecer.

@@ -1,0 +1,5 @@
+# Dados do usuário — nunca commitar (gerados pelo onboarding.sh)
+data/
+
+# Artefatos de release — gerados pelo release.sh, distribuídos fora do git
+dist/
