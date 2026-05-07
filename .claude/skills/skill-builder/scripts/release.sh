@@ -91,7 +91,7 @@ GIT_ROOT=$(git -C "$SKILL_DIR" rev-parse --show-toplevel 2>/dev/null) || {
 SKILL_REL=$(python3 -c "import os; print(os.path.relpath('$SKILL_DIR', '$GIT_ROOT'))")
 COMMIT_MSG="release($SKILL_NAME): v$NEW_VERSION"
 
-# No release, commitar tudo incluindo o .skill gerado
+# Commitar (data/ e dist/ excluídos via .gitignore)
 git -C "$GIT_ROOT" add -- "$SKILL_REL"
 
 if ! git -C "$GIT_ROOT" diff --cached --quiet; then

@@ -42,9 +42,8 @@ if [[ -z "$MSG" ]]; then
     fi
 fi
 
-# Adicionar arquivos da skill (dist/ fica fora — é artefato de release)
+# Adicionar arquivos da skill (data/ e dist/ excluídos via .gitignore)
 git -C "$GIT_ROOT" add -- "$SKILL_REL"
-git -C "$GIT_ROOT" restore --staged -- "$SKILL_REL/dist/" 2>/dev/null || true
 
 if git -C "$GIT_ROOT" diff --cached --quiet; then
     echo "no-changes: Nada staged após exclusões."
