@@ -28,7 +28,7 @@ Leia `modes/_shared.md` e `data/_profile.md` silenciosamente antes de continuar.
 | `debug`     | `modes/debug.md`              |
 | `commit`    | `modes/commit.md`             |
 | `release`   | `modes/release.md`            |
-| texto livre | verificar se parece typo de modo conhecido (new/refine/review/agents-md/migrate/export/commit/release); se sim, perguntar "Quis dizer `{modo}`?" antes de prosseguir; se não, tratar como ideia → `modes/new.md` |
+| texto livre | 1. Verificar se parece typo de modo conhecido — se sim, perguntar "Quis dizer `{modo}`?" antes de prosseguir. 2. Detectar intenção semântica: "verifique", "audite", "como está", "confira", "está ok", "o que foi gerado" → `modes/review.md`; "migrar", "converter", "portar" → `modes/migrate.md`; "melhorar", "ajustar", "refinar" → `modes/refine.md`. 3. Se nenhuma intenção clara → tratar como ideia → `modes/new.md` |
 
 ---
 

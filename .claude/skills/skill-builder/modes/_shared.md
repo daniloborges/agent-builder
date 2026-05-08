@@ -93,7 +93,7 @@ O padrão unificado emergente da indústria (usado pelo career-ops e outros proj
 
 ## Meta-sugestões Proativas
 
-Durante qualquer modo de criação ou refinamento, sugerir proativamente quando identificar oportunidade:
+Durante qualquer análise ativa — criação, refinamento, migração ou review — sugerir proativamente quando identificar oportunidade:
 
 | Situação detectada | Sugestão |
 |---|---|
