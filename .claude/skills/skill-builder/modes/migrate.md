@@ -7,37 +7,21 @@ aproveitando as capabilities que o Claude Code oferece e que o Gemini não tinha
 
 ## Fase 0 — Obter a Gem
 
-Verificar silenciosamente se existe `gem.md` no diretório atual. Se existir, ler e confirmar:
-
-> "Encontrei um arquivo `gem.md` aqui. É essa a gem que quer migrar?"
-
-Se não existir, pedir:
-
-> "Cole o conteúdo da sua gem abaixo (ou informe o caminho do arquivo)."
+Carregar e executar `modes/shared/_file-loader.md` com:
+- `{tipo}` = "gem"
+- `{caminho_padrão}` = `gem.md`
 
 ---
 
-## Fase 0.5 — Meta-Sugestões Proativas na Migração
+## Fase 0.5 — Feature Map + Meta-Sugestões
 
-Ao analisar a gem, identificar oportunidades de melhoria para Claude Code em relação ao Gemini e perguntar proativamente:
+Executar em paralelo via subagents após carregar a gem:
 
-### Análise da Gem e Detecção Automática
+1. `modes/shared/_feature-map.md` Fase A — extrair todas as features da gem e criar `_feature-map.md` no diretório da skill alvo
+2. `modes/shared/_meta-checks.md` — verificações de qualidade adaptadas à gem
+3. `modes/shared/_automation-radar.md` — detectar oportunidades de scripts e templates
 
-Após Fase 1 (Análise da Gem), apresentar:
-
-**Potenciais problemas na gem original:**
-
-| Problema detectado em {Nome da Gem} | Impacto que causa na skill resultante | Solução sugerida |
-|-------------------------------------|---------------------------------------|------------------|
-| Sem regra de encerramento no fluxo principal | Skill pode terminar conversação subitamente sem avisar o usuário | Adicionar: "Seja explicito sobre quando terminar e ofereça alternativas claras. Nunca termine sem indicar um próximo passo" |
-| Tarefa muito complexa (múltiplas etapas longas) sem CoT explícito | O Claude pode executar passos de forma imprevisível, frustrando o usuário | Incluir chain-of-thought no início: "Antes de proceder passo X, explique o raciocínio e pergunte se continuar" |
-| Exemplos específicos ausentes (few-shot) em pattern repetitivo | Comportamento inconsistente quando o mesmo scenario aparece novamente | Adicionar 2-3 exemplos concretos do formato de output esperado |
-| Conhecimento de domínio hardcoded nas instruções | Dificuldade de atualizar quando o conhecimento muda | Mover para arquivo separado lido em runtime (ex: `context.md`) |
-| Mais de 3 sub-fluxos/modos distintos sem separação | Acúmulo de instruções no router, difícil manutenção | Sugerir estrutura modular com pasta `modes/` e `_shared.md` para lógica comum |
-
-Após apresentar a tabela, perguntar:
-
-> "Identifiquei {n} melhorias potencialmente importantes para migrar ao Claude Code. Aplicando as que você confirmar, vou criar a skill com essas aprimorações."
+Aguardar os três. Confirmar ao usuário: "Feature map criado com {n} features identificadas." Apresentar os resultados de meta-checks e automation-radar consolidados.
 
 ---
 
@@ -164,27 +148,26 @@ Apresentar qualquer conflito encontrado antes de prosseguir.
 
 ## Fase 7 — Criação dos Arquivos
 
-Criar toda a estrutura no local escolhido pelo usuário:
+Criar toda a estrutura no local escolhido pelo usuário. Executar em paralelo via subagents:
 
-1. Criar `SKILL.md` com frontmatter correto e router
-2. Criar `modes/_shared.md` com referências e boas práticas
-3. Criar `assets/_profile.template.md` baseado nas preferências que a gem gerenciava
-4. Criar arquivo de cada modo identificado
-5. Ler cada arquivo criado de volta para verificar integridade
+- Subagent A: criar `SKILL.md` + `modes/_shared.md` + `assets/_profile.template.md`
+- Subagent B: criar cada arquivo de modo identificado (`modes/{modo}.md`)
+- Subagent C: executar `modes/agents-md.md` para gerar `AGENTS.md` da nova skill
 
-Confirmar cada arquivo criado no chat.
+Aguardar os três concluírem. Após cada entrega, seguir `modes/shared/_feature-map.md` Fase B — marcar no `_feature-map.md` as features implementadas. Confirmar cada arquivo criado no chat.
+
+Em seguida, executar em paralelo:
+- `modes/shared/_validator.md` com o caminho da skill criada
+- `modes/shared/_feature-map.md` Fase C — rodar `check_feature_map.sh` e exibir o resultado
+
+Se o script retornar itens `⬜` pendentes: resolver antes de encerrar (implementar ou marcar `⏭` com justificativa).
 
 ---
 
 ## Fase 8 — Próximos Passos
 
-Após a migração:
-
-> "A skill está criada. Algumas sugestões para os primeiros testes:
-> 
-> 1. Invoque `/nome-da-skill` sem argumentos — o discovery mode deve aparecer
-> 2. Teste cada modo com um caso real simples
-> 3. Compare o comportamento com o que a gem original produzia
-> 4. Use `/skill-builder refine` depois dos primeiros testes para ajustar
->
-> Quer que eu adicione essa skill ao seu `_profile.md`?"
+Carregar `modes/shared/_next-steps.md` e apresentar as opções relevantes para migração:
+- Testar a skill invocando `/nome-da-skill` sem argumentos
+- Comparar comportamento com a gem original
+- Refinar com `/skill-builder refine` após os primeiros testes
+- Atualizar `data/_profile.md` com a nova skill

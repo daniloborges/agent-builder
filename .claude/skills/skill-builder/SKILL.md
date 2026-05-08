@@ -25,6 +25,7 @@ Leia `modes/_shared.md` e `data/_profile.md` silenciosamente antes de continuar.
 | `agents-md` | `modes/agents-md.md`          |
 | `migrate`   | `modes/migrate.md`            |
 | `export`    | `modes/export.md`             |
+| `debug`     | `modes/debug.md`              |
 | `commit`    | `modes/commit.md`             |
 | `release`   | `modes/release.md`            |
 | texto livre | verificar se parece typo de modo conhecido (new/refine/review/agents-md/migrate/export/commit/release); se sim, perguntar "Quis dizer `{modo}`?" antes de prosseguir; se não, tratar como ideia → `modes/new.md` |
@@ -43,6 +44,7 @@ Modos disponíveis:
   agents-md  → Gerar AGENTS.md + CLAUDE.md com estrutura universal
   migrate    → Converter gem do Gemini para skill Claude Code
   export     → Exportar changelog, features ou chain-of-thought
+  debug      → Gerar prompt para extrair raciocínio de outra instância
 
 Skills instaladas:
   {nome} — {descrição truncada a 60 chars}
@@ -67,20 +69,32 @@ Qual modo deseja usar?
 │   ├── skill-basic.template.md    # Template: skill simples
 │   ├── skill-modular.template.md  # Template: skill com modes/ e data/
 │   ├── _shared.template.md        # Template: modes/_shared.md
-│   └── _profile.template.md      # Copiado para data/_profile.md na 1ª sessão
+│   ├── _profile.template.md       # Copiado para data/_profile.md na 1ª sessão
+│   └── cot-debug.template.md      # Template fixo para extração de raciocínio
 ├── scripts/
 │   ├── validate_skill.sh          # Valida skill contra o Agent Skills spec
 │   ├── scaffold_skill.sh          # Cria estrutura de skill a partir dos templates
+│   ├── check_feature_map.sh       # Verifica completude de _feature-map.md
+│   ├── gen_cot_debug.sh           # Gera prompt de debug de CoT
 │   └── build.py                   # CLI Python: validate, scaffold, list, export
 └── modes/
     ├── _shared.md                 # Boas práticas universais (lógica, nunca dados)
+    ├── shared/                    # Sub-módulos reutilizáveis entre modos
+    │   ├── _file-loader.md        # Obter arquivo do usuário (path ou paste)
+    │   ├── _meta-checks.md        # Verificações proativas de qualidade
+    │   ├── _skill-analysis.md     # Análise dimensional de SKILL.md
+    │   ├── _validator.md          # Loop de validação até passar
+    │   ├── _next-steps.md         # Pool de próximos passos por contexto
+    │   ├── _automation-radar.md   # Detectar oportunidades de scripts/templates
+    │   └── _feature-map.md        # Criar e verificar mapa de features de migração
     ├── discovery.md               # Detalhes do discovery mode
-    ├── new.md                     # Criação guiada de skill (10 fases)
+    ├── new.md                     # Criação guiada de skill
     ├── refine.md                  # Refinamento interativo com diff
-    ├── review.md                  # Scorecard de 15 critérios
+    ├── review.md                  # Scorecard de critérios
     ├── agents-md.md               # Geração de AGENTS.md/CLAUDE.md
     ├── migrate.md                 # Migração de gems do Gemini
     ├── export.md                  # Exportação de documentação
+    ├── debug.md                   # Geração de prompt para extração de CoT
     ├── commit.md                  # Comitar mudanças via git
     └── release.md                 # Gerar versão + dist/.skill + tag
 ```

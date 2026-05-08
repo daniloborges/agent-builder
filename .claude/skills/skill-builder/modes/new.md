@@ -19,27 +19,14 @@ Com esse contexto em mãos, ajustar a abordagem:
 
 ---
 
-## Fase 1 — Verificação de Coerência (Meta-Sugestões Automáticas)
+## Fase 1 — Verificação Inicial
 
-Antes de perguntar a ideia do usuário, verificar o SKILL.md alvo se existir.
+Se o usuário já trouxe uma ideia com algum detalhe (rascunho, descrição, referência), carregar e executar em paralelo via subagents:
 
-Para cada verificação que falha, perguntar proativamente (uma por vez):
+1. `modes/shared/_meta-checks.md` — verificar boas práticas no que foi descrito
+2. `modes/shared/_automation-radar.md` — detectar oportunidades de scripts e templates
 
-| Problema detectado | Meta-sugestão |
-|-------------------|--------------|
-| Sem regra de encerramento clara ("nunca termine sem pergunta ou próximo passo") | "Esta skill será conversacional. A boa prática é nunca terminar sem indicar claramente qual é o próximo passo. Quer que eu adicione isso ao fluxo?" |
-| Tarefa complexa (>3 passos principais) sem CoT explícito | "Esta skill realiza tarefas cognitivamente complexas. Sugiro incluir chain-of-thought para explicar o 'porquê' da ação antes de fazer. Isso ajuda o usuário a entender o raciocínio." |
-| Comportamento repetitivo não documentado (em fluxos similares) | "Este padrão de comportamento já foi definido anteriormente. Sugiro adicionar 1-2 exemplos concretos (few-shot) para garantir consistência." |
-| Conhecimento de domínio hardcoded nas instruções | "Notei que a skill precisa de conhecimento específico. Sugiro separar isso em um arquivo separado (`knowledge.md` ou similar) que é lido em runtime, para facilitar atualizações." |
-| Skill tem 3+ modos distintos com sobreposição significativa | "Seu SKILL.md já tem múltiplos modos. Sugiro considerar estrutura modular (funda `modes/`) para melhor organização e manutenção de cada fluxo." |
-| Arquivos necessários não são verificados no início | "Esta skill precisa de certos arquivos para funcionar. Sugiro adicionar verificação explícita no início, com guias claros para o caso de erro." |
-| Separação sistema/usuário não respeitada (em skills modulares) | "Notei que a skill mistura dados do usuário (_profile.md) com lógica do sistema (_shared.md). Sugiro separar: regras universais em `_shared.md` + personalizações em `_profile.md`." |
-
-Após apresentar todas as falhas detectadas, perguntar resumida:
-
-> "Identifiquei {n} oportunidades de melhoria em boas práticas. Quer que eu as aplique antes de começarmos o fluxo de criação? Responda 'yes' para aplicar tudo ou escolha quais deseja."
-
-Só prosseguir com as melhorias确认后 do usuário.
+Apresentar os resultados consolidados e aguardar confirmação antes de prosseguir para as fases de design.
 
 ---
 
@@ -177,57 +164,26 @@ Perguntar: "Isso está certo? Onde quer que eu instale — no projeto atual, em 
 
 ## Fase 10 — Criação dos Arquivos
 
-Usar o script de scaffold para criar a estrutura inicial. Isso evita erros manuais e garante templates corretos:
+Executar em paralelo via subagents:
 
-```bash
-# Skill simples (modo único):
-bash scripts/scaffold_skill.sh {nome} "{descrição}"
+- Subagent A: rodar scaffold e personalizar `SKILL.md` + `modes/_shared.md` + `assets/`
+  ```bash
+  bash scripts/scaffold_skill.sh {nome} "{descrição}"          # simples
+  bash scripts/scaffold_skill.sh {nome} "{descrição}" --modular  # com modes/
+  ```
+- Subagent B: criar cada arquivo `modes/{modo}.md` com o conteúdo definido nas fases anteriores
+- Subagent C: executar `modes/agents-md.md` para gerar `AGENTS.md` da nova skill
 
-# Skill modular (múltiplos modos):
-bash scripts/scaffold_skill.sh {nome} "{descrição}" --modular
-```
-
-Confirmar no chat: "Estrutura inicial criada via scaffold em `.claude/skills/{nome}/`"
-
-Em seguida, personalizar cada arquivo gerado com o conteúdo definido nas fases anteriores. Para cada arquivo editado:
-1. Editar com `Edit` ou `Write`
-2. Confirmar no chat qual arquivo foi atualizado
-
-Se modular, criar também os arquivos `modes/{modo}.md` para cada modo definido na Fase 4.
+Confirmar no chat cada arquivo criado ao concluir.
 
 ---
 
 ## Fase 11 — Validação Obrigatória
 
-Após criar e personalizar todos os arquivos, executar o validador:
-
-```bash
-bash scripts/validate_skill.sh .claude/skills/{nome}
-```
-
-**Se a validação passar** (`Valid skill:` exibido):
-> Informar: "Skill validada com sucesso. Pronta para uso."
-> Prosseguir para Fase 12.
-
-**Se a validação falhar** (erros listados em stderr):
-1. Mostrar ao usuário os erros encontrados
-2. Corrigir cada problema identificado nos arquivos correspondentes
-3. Executar a validação novamente
-4. Repetir até `Valid skill:` ser exibido
-
-Nunca encerrar esta fase com erros de validação pendentes.
+Carregar e executar `modes/shared/_validator.md` com `{skill_path}` = `.claude/skills/{nome}`.
 
 ---
 
 ## Fase 12 — Próximos Passos
 
-Oferecer:
-
-**Testar a skill:**
-> "Invoque `/nome-da-skill` no projeto e observe o comportamento. Pequenas mudanças de redação nas instruções têm grande impacto — itere rápido."
-
-**Próximos passos opcionais:**
-- Criar `README.md` para distribuição da skill
-- Atualizar `data/_profile.md`: adicionar a nova skill na seção "Skills criadas"
-- Usar `/skill-builder refine` após os primeiros testes reais
-- Usar `/skill-builder review` para scorecard completo de qualidade
+Carregar `modes/shared/_next-steps.md` e apresentar as opções relevantes para criação nova.

@@ -3,3 +3,6 @@ data/
 
 # Artefatos de release — gerados pelo release.sh, distribuídos fora do git
 dist/
+
+# Feature maps de migração — temporários, específicos de cada sessão
+_feature-map.md

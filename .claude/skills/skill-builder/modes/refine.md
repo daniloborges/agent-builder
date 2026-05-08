@@ -6,55 +6,26 @@ Analisar um SKILL.md existente e guiar melhorias de forma interativa, uma por ve
 
 ## Fase 0 — Obter o SKILL.md
 
-Perguntar:
-
-> "Cole o conteúdo do SKILL.md que quer refinar — ou informe o caminho do arquivo."
-
-Se o usuário fornecer um caminho, ler o arquivo diretamente com `Read`.
+Carregar e executar `modes/shared/_file-loader.md` com:
+- `{tipo}` = "SKILL.md"
+- `{caminho_padrão}` = não aplicável (perguntar diretamente)
 
 ---
 
-## Fase 1 — Verificação de Coerência + Análise Silenciosa
+## Fase 1 — Verificação e Análise
 
-### 1a. Meta-Sugestões Automáticas
+Executar em paralelo via subagents:
 
-Após ler o SKILL.md, verificar proativamente contra as seguintes regras e perguntar se detectado:
+1. `modes/shared/_meta-checks.md` — verificações proativas de qualidade
+2. `modes/shared/_skill-analysis.md` — análise dimensional do SKILL.md
 
-| Problema detectado | Meta-sugestão |
-|-------------------|--------------|
-| Sem regra de encerramento clara no fluxo principal | "Esta skill conversa com o usuário. Sugiro adicionar: 'nunca termine antes de perguntar o próximo passo ou confirmar a ação seguinte.'" |
-| Tarefa complexa sem CoT explícito (especialmente em fluxos de decisão) | "Se o Claude precisa tomar decisões difíceis ou processar informação complexa, sugiro incluir chain-of-thought: 'Primeira explique o seu raciocínio, depois aja.'" |
-| Exemplos específicos (few-shot) em cenários repetitivos não documentados | "Se este comportamento já foi resolvido antes na skill, sugiro adicionar 1-2 exemplos concretos para garantir consistência em casos similares." |
-| Conhecimento de domínio hardcoded que pode mudar | "Este conhecimento específico da skill parece estático. Sugiro manter em um arquivo separado (`context.md` ou similar) para facilitar atualizações." |
-| Fluxo principal com 5+ passos sequenciais | "Notei um fluxo longo e linear. Sugiro dividir em modos separados ou adicionar verificação de progressão para não travar o usuário." |
-| Sem validação de arquivos antes de operações críticas | "Esta skill cria/edita/arquivos importantes. Sugiro adicionar validação no início: 'antes de fazer X, verificarei que o arquivo Y está presente e formatado corretamente.'" |
-| Separação sistema/usuário não clara (em skills com _profile) | "Dados do usuário (_profile.md) estão misturados com regras universais. Sugiro separar: lógica imutável em `_shared.md` + dados pessoais em `_profile.md`." |
-
-Após apresentar as meta-sugestões (se houver), perguntar:
-
-> "Identifiquei {n} oportunidades. Aplicando as que você confirma, prosseguo para a análise detalhada."
-
-### 1b. Análise Silenciosa (continua o padrão anterior)
-
-Analisar o SKILL.md contra estes critérios antes de responder:
-
-| Dimensão | O que verificar |
-|----------|----------------|
-| Frontmatter | name, description, arguments, hint presentes e corretos |
-| Clareza do router | Todos os modos têm triggers definidos? Há ambiguidade? |
-| Comportamento de inicialização | A skill sabe o que fazer nos primeiros segundos? |
-| Fluxo principal | Os passos são claros, ordenados e completos? |
-| Pontos de decisão | O Claude sabe o que decidir e com base em quê? |
-| Output | Formato de saída está especificado? Usa `Write` quando deveria? |
-| Edge cases | O que acontece se um arquivo não existe? Se o input é inválido? |
-| Coerência interna | Há contradições entre seções? |
-| Complexidade adequada | Simples demais para o propósito, ou complexa demais sem necessidade? |
+Aguardar ambos concluírem antes de apresentar o diagnóstico.
 
 ---
 
 ## Fase 2 — Apresentar Diagnóstico
 
-Apresentar as áreas identificadas, priorizadas por impacto:
+Combinar os resultados das duas análises e apresentar priorizados por impacto:
 
 ```
 Análise do SKILL.md: {nome}
@@ -112,8 +83,10 @@ Perguntar: "Quer que eu salve o arquivo atualizado? Se sim, em qual caminho?"
 
 ---
 
-## Fase 5 — Próximos Passos
+## Fase 5 — Validação e Próximos Passos
 
-Oferecer:
-- "Quer fazer uma revisão final com `/skill-builder review`?"
-- "Quer que eu atualize seu `_profile.md` com as lições aprendidas deste refinamento?"
+Executar `modes/shared/_validator.md` com o caminho da skill (se disponível).
+
+Em seguida, carregar `modes/shared/_next-steps.md` e apresentar as opções relevantes:
+- "Auditar com `/skill-builder review`" se não foi feito nesta sessão
+- "Atualizar `data/_profile.md`" com lições aprendidas

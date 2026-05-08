@@ -6,56 +6,54 @@ Avaliar um SKILL.md contra os critérios oficiais do Agent Skills spec e produzi
 
 ## Fase 0 — Obter o SKILL.md
 
-Perguntar:
-
-> "Cole o SKILL.md para auditar — ou informe o caminho do arquivo."
-
-Se o usuário fornecer um caminho, ler com `Read`.
+Carregar e executar `modes/shared/_file-loader.md` com:
+- `{tipo}` = "SKILL.md"
+- `{caminho_padrão}` = não aplicável (perguntar diretamente)
 
 ---
 
 ## Fase 1 — Avaliação
 
-Avaliar cada critério abaixo. Para cada um: ✓ (atende), ⚠ (parcial), ✗ (ausente/problema).
+Carregar `modes/shared/_skill-analysis.md` e executar a análise dimensional completa com o SKILL.md já em contexto.
 
-**Rubrica ⚠:** use quando o campo existe mas está incompleto, impreciso ou superficial — não simplesmente ausente (✗) nem plenamente correto (✓). Exemplos: `description` com ≤1024 chars mas sem indicar quando usar → ⚠; `name` em kebab-case mas que não corresponde ao diretório → ✗.
+Mapear os resultados para o scorecard abaixo — cada dimensão corresponde a um ou mais critérios numerados.
 
-### Bloco A — Frontmatter (Agent Skills spec)
+**Rubrica:** ✓ atende · ⚠ parcial/impreciso · ✗ ausente ou incorreto
+
+### Bloco A — Frontmatter
 
 | # | Critério | Status | Observação |
 |---|----------|--------|------------|
-| 1 | `name`: kebab-case (só a-z, 0-9, hífens), ≤64 chars, sem hífen inicial/final/consecutivo, **corresponde ao nome do diretório** | | |
-| 2 | `description`: não vazia, ≤1024 chars, descreve o que a skill faz **e quando usá-la** (keywords de acionamento, intenção do usuário) | | |
-| 3 | Sem campos inválidos: apenas `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools` são permitidos | | |
-| 4 | `allowed-tools` (se presente): lista ferramentas que a skill realmente usa, em formato espaçado (ex: `Read Bash Write`) | | |
+| 1 | `name`: kebab-case, ≤64 chars, corresponde ao diretório | | |
+| 2 | `description`: não vazia, ≤1024 chars, descreve o que faz **e quando usar** | | |
+| 3 | Sem campos inválidos (`arguments`, `user-invocable`, etc.) | | |
+| 4 | `allowed-tools` (se presente): ferramentas que a skill realmente usa | | |
 
 ### Bloco B — Estrutura
 
 | # | Critério | Status | Observação |
 |---|----------|--------|------------|
-| 5 | SKILL.md ≤500 linhas; referências volumosas externalizadas em `references/` ou `assets/` (progressive disclosure) | | |
-| 6 | Scripts reutilizáveis em `scripts/` (não hardcoded no corpo do SKILL.md) — se aplicável | | |
+| 5 | SKILL.md ≤500 linhas; referências volumosas em `assets/` | | |
+| 6 | Scripts reutilizáveis em `scripts/`; templates em `assets/` | | |
 
 ### Bloco C — Comportamento
 
 | # | Critério | Status | Observação |
 |---|----------|--------|------------|
-| 7 | Comportamento de inicialização definido (a skill sabe o que fazer nos primeiros segundos) | | |
+| 7 | Comportamento de inicialização definido | | |
 | 8 | Fluxo principal com passos claros e ordenados | | |
 | 9 | Pontos de decisão explicitam a base da decisão | | |
-| 10 | Formato de output especificado (template inline quando possível) | | |
-| 11 | Edge cases tratados (arquivo ausente, input inválido, estado inesperado) | | |
-| 12 | Usa `Write`/`Edit` para criar/editar arquivos — não só gerar texto | | |
-| 13 | Coerência interna (sem contradições entre seções ou arquivos da skill) | | |
-| 14 | Complexidade adequada ao propósito; gotchas documentados onde necessário | | |
+| 10 | Formato de output especificado | | |
+| 11 | Edge cases tratados | | |
+| 12 | Usa `Write`/`Edit` para criar arquivos — não só gerar texto | | |
+| 13 | Coerência interna (sem contradições) | | |
+| 14 | Complexidade adequada; UX writing: voz ativa, CTAs claras | | |
 
-### Bloco D — Modular (apenas se usa `_profile.md`)
+### Bloco D — Modular (N/A se não usa `_profile.md`)
 
 | # | Critério | Status | Observação |
 |---|----------|--------|------------|
-| 15 | Separação sistema/usuário: lógica em `_shared.md`, dados pessoais em `_profile.md`, nunca misturados | | |
-
-*Critério 15 marcado como N/A quando a skill não usa padrão modular.*
+| 15 | Separação sistema/usuário: lógica em `_shared.md`, dados em `_profile.md` | | |
 
 ---
 
@@ -118,18 +116,7 @@ Gerar checklist acionável baseado nos critérios reprovados:
 ```
 
 ### Se escolher C — Rodar validador
-Executar e mostrar output:
-
-```bash
-bash .claude/skills/skill-builder/scripts/validate_skill.sh <caminho-da-skill>
-```
-
-Se `skills-ref` estiver instalado, usar:
-```bash
-skills-ref validate <caminho-da-skill>
-```
-
-Interpretar o resultado: erros do validador cobrem o Bloco A (frontmatter). Se passar no validador mas tiver ⚠/✗ nos blocos B-D, os problemas são de conteúdo — não detectados por ferramentas automáticas.
+Carregar e executar `modes/shared/_validator.md` com o caminho da skill.
 
 ---
 
