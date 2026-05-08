@@ -7,11 +7,12 @@ Ao final, **criar os arquivos diretamente** no sistema — não apenas gerar tex
 
 ## Fase 0 — Reconhecimento do Contexto
 
-Antes de fazer qualquer pergunta, fazer silenciosamente:
+Antes de fazer qualquer pergunta, executar silenciosamente em paralelo:
 
-1. Verificar se existe `CLAUDE.md` no diretório atual → ler-lo se existir
-2. Listar skills já instaladas em `.claude/skills/` (se a pasta existir)
-3. Verificar preferências em `data/_profile.md`
+1. `modes/shared/_git-check.md` Escopo 1 — verificar repositório git (orientar se ausente, nunca bloquear)
+2. Verificar se existe `CLAUDE.md` no diretório atual → ler se existir
+3. Listar skills já instaladas em `.claude/skills/` (se a pasta existir)
+4. Verificar preferências em `data/_profile.md`
 
 Com esse contexto em mãos, ajustar a abordagem:
 - Se o projeto já tem convenções → sugerir seguir as mesmas
@@ -180,7 +181,9 @@ Confirmar no chat cada arquivo criado ao concluir.
 
 ## Fase 11 — Validação Obrigatória
 
-Carregar e executar `modes/shared/_validator.md` com `{skill_path}` = `.claude/skills/{nome}`.
+Executar em paralelo:
+- `modes/shared/_validator.md` com `{skill_path}` = `.claude/skills/{nome}`
+- `modes/shared/_git-check.md` Escopo 2 — verificar e corrigir `.gitignore` da skill criada
 
 ---
 

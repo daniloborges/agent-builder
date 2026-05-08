@@ -5,11 +5,12 @@ aproveitando as capabilities que o Claude Code oferece e que o Gemini não tinha
 
 ---
 
-## Fase 0 — Obter a Gem
+## Fase 0 — Obter a Gem + Verificar Ambiente
 
-Carregar e executar `modes/shared/_file-loader.md` com:
-- `{tipo}` = "gem"
-- `{caminho_padrão}` = `gem.md`
+Executar em paralelo:
+
+1. `modes/shared/_file-loader.md` com `{tipo}` = "gem" e `{caminho_padrão}` = `gem.md`
+2. `modes/shared/_git-check.md` Escopo 1 — verificar repositório git (orientar se ausente, nunca bloquear)
 
 ---
 
@@ -159,6 +160,7 @@ Aguardar os três concluírem. Após cada entrega, seguir `modes/shared/_feature
 Em seguida, executar em paralelo:
 - `modes/shared/_validator.md` com o caminho da skill criada
 - `modes/shared/_feature-map.md` Fase C — rodar `check_feature_map.sh` e exibir o resultado
+- `modes/shared/_git-check.md` Escopo 2 — verificar e corrigir `.gitignore` da skill criada
 
 Se o script retornar itens `⬜` pendentes: resolver antes de encerrar (implementar ou marcar `⏭` com justificativa).
 

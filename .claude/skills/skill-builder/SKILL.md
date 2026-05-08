@@ -75,6 +75,7 @@ Qual modo deseja usar?
 │   ├── validate_skill.sh          # Valida skill contra o Agent Skills spec
 │   ├── scaffold_skill.sh          # Cria estrutura de skill a partir dos templates
 │   ├── check_feature_map.sh       # Verifica completude de _feature-map.md
+│   ├── check_git.sh               # Verifica repo git e proteção do .gitignore
 │   ├── gen_cot_debug.sh           # Gera prompt de debug de CoT
 │   └── build.py                   # CLI Python: validate, scaffold, list, export
 └── modes/

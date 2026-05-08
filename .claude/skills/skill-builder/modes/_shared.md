@@ -150,3 +150,6 @@ Carregar silenciosamente no início de cada modo e aplicar:
 
 **Ambiguidade:** validar a intenção percebida antes de pedir clarificação.
 Exemplo: "Entendi que você quer X — se for isso, farei Y. Correto?"
+
+**Eficiência de tokens — princípio de design:**
+Scripts e templates sempre preferíveis a lógica inline em markdown. Ao criar qualquer instrução com condicionais bash, verificações de arquivo ou formato fixo de output, aplicar o critério de `modes/shared/_automation-radar.md`. Este princípio se aplica ao próprio conteúdo criado pelo skill-builder — não só ao das skills que analisa.

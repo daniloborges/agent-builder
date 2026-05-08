@@ -1,7 +1,9 @@
 # Shared: _automation-radar
 
 Identificar oportunidades de automação e templates em uma skill ou gem sendo criada/migrada.
-Usado por: `new`, `migrate`, `refine`.
+Usado por: `new`, `migrate`, `refine`, `review`.
+
+**Auto-aplicação:** este radar vale também para o conteúdo que o skill-builder cria. Ao escrever um arquivo de modo ou shared, verificar: há lógica condicional bash que seria mais confiável como script? Há formato de output fixo que deveria ser template em `assets/`? Em caso positivo, criar o script/template e referenciar no markdown.
 
 O conteúdo a analisar já deve estar em contexto.
 

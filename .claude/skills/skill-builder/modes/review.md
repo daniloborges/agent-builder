@@ -14,7 +14,13 @@ Carregar e executar `modes/shared/_file-loader.md` com:
 
 ## Fase 1 — Avaliação
 
-Carregar `modes/shared/_skill-analysis.md` e executar a análise dimensional completa com o SKILL.md já em contexto.
+Executar em paralelo via subagents:
+
+1. `modes/shared/_skill-analysis.md` — análise dimensional do SKILL.md
+2. `modes/shared/_automation-radar.md` — detectar oportunidades de scripts e templates
+3. `modes/shared/_git-check.md` — verificar repositório git e proteção do `.gitignore`
+
+Aguardar os três. Erros do `_git-check.md` (especialmente `data/` sem gitignore) têm prioridade máxima — listar antes do scorecard.
 
 Mapear os resultados para o scorecard abaixo — cada dimensão corresponde a um ou mais critérios numerados.
 

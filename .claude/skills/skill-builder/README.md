@@ -71,6 +71,9 @@ bash .claude/skills/skill-builder/scripts/validate_skill.sh .claude/skills/<name
 # Verificar completude de um feature map de migração
 bash .claude/skills/skill-builder/scripts/check_feature_map.sh .claude/skills/<name>/_feature-map.md
 
+# Verificar repo git e proteção do .gitignore (corrige automaticamente)
+bash .claude/skills/skill-builder/scripts/check_git.sh .claude/skills/<name>
+
 # Gerar prompt de debug de CoT pronto para copiar
 bash .claude/skills/skill-builder/scripts/gen_cot_debug.sh "Por que X não foi feito?"
 
